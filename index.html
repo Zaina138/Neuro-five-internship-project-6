@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes | Your Little Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <p class="eyebrow">YOUR LITTLE SPACE</p>
+                <h1>My Notes<span>.</span></h1>
+                <p class="subtitle">Thoughts, ideas & little things worth remembering.</p>
+            </div>
+
+            <div class="note-counter">
+                <span id="noteCount">0</span>
+                <small>Notes</small>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your notes..."
+                    autocomplete="off"
+                >
+                <button id="clearSearch" class="clear-search" type="button">×</button>
+            </div>
+        </section>
+
+        <!-- Note Form -->
+        <section class="note-editor">
+            <div class="editor-top">
+                <div>
+                    <span class="editor-label" id="formLabel">CREATE A NOTE</span>
+                    <h2 id="formHeading">What's on your mind?</h2>
+                </div>
+
+                <span class="pen-icon">✎</span>
+            </div>
+
+            <form id="noteForm" novalidate>
+
+                <div class="input-group">
+                    <label for="noteTitle">Title</label>
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        placeholder="Give your note a title..."
+                        maxlength="80"
+                    >
+                    <small class="error-message" id="titleError"></small>
+                </div>
+
+                <div class="input-group">
+                    <label for="noteContent">Content</label>
+                    <textarea
+                        id="noteContent"
+                        placeholder="Write something worth remembering..."
+                        maxlength="1000"
+                    ></textarea>
+                    <small class="error-message" id="contentError"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn" id="saveBtn">
+                        <span>+</span> Add Note
+                    </button>
+
+                    <button type="button" class="cancel-btn" id="cancelBtn">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Notes Area -->
+        <section class="notes-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR COLLECTION</span>
+                    <h2>All Notes</h2>
+                </div>
+            </div>
+
+            <div id="notesContainer" class="notes-grid"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">♡</div>
+                <h3 id="emptyTitle">Nothing here yet</h3>
+                <p id="emptyText">Create your first note and let your thoughts have a little home.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>Made with intention</span>
+            <span>•</span>
+            <span>Everything stays in your browser</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+:root {
+    --cream: #f7f1e8;
+    --paper: #fffdf9;
+    --brown: #581000;
+    --brown-light: #7b321f;
+    --text: #321c15;
+    --muted: #8d746a;
+    --border: #e8d9ca;
+    --soft: #efe2d4;
+    --danger: #a9362b;
+    --shadow: 0 20px 60px rgba(88, 16, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "DM Sans", sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+}
+
+/* Background */
+
+.background-circle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(2px);
+}
+
+.circle-one {
+    width: 360px;
+    height: 360px;
+    background: rgba(190, 139, 106, 0.10);
+    top: -150px;
+    right: -100px;
+}
+
+.circle-two {
+    width: 300px;
+    height: 300px;
+    background: rgba(88, 16, 0, 0.05);
+    bottom: -120px;
+    left: -100px;
+}
+
+/* Main */
+
+.app-container {
+    width: min(1120px, 92%);
+    margin: auto;
+    padding: 55px 0 30px;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.eyebrow,
+.section-label,
+.editor-label {
+    display: block;
+    color: var(--brown-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.header h1 {
+    margin-top: 7px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.header h1 span {
+    color: var(--brown-light);
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.note-counter {
+    min-width: 85px;
+    height: 85px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(255, 253, 249, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.note-counter span {
+    font-family: "Playfair Display", serif;
+    color: var(--brown);
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.note-counter small {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Search */
+
+.search-section {
+    margin-bottom: 25px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 253, 249, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    height: 58px;
+    transition: 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: rgba(88, 16, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(88, 16, 0, 0.06);
+}
+
+.search-icon {
+    padding-left: 20px;
+    color: var(--brown);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0 15px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #ae9b91;
+}
+
+.clear-search {
+    display: none;
+    margin-right: 15px;
+    border: none;
+    background: var(--soft);
+    color: var(--brown);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+    line-height: 20px;
+}
+
+.clear-search.show {
+    display: block;
+}
+
+/* Editor */
+
+.note-editor {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 55px;
+}
+
+.editor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.editor-top h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin-top: 5px;
+}
+
+.pen-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--soft);
+    color: var(--brown);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    transform: rotate(-8deg);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    outline: none;
+    background: #fffaf5;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.input-group input {
+    height: 50px;
+}
+
+.input-group textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--brown-light);
+    box-shadow: 0 0 0 3px rgba(88, 16, 0, 0.06);
+}
+
+.input-group input.invalid,
+.input-group textarea.invalid {
+    border-color: var(--danger);
+}
+
+.error-message {
+    display: block;
+    min-height: 17px;
+    margin-top: 5px;
+    color: var(--danger);
+    font-size: 11px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.save-btn,
+.cancel-btn {
+    height: 47px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.save-btn {
+    padding: 0 22px;
+    border: none;
+    background: var(--brown);
+    color: white;
+}
+
+.save-btn span {
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+.save-btn:hover {
+    background: #3f0b00;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    display: none;
+    padding: 0 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+}
+
+.cancel-btn.show {
+    display: block;
+}
+
+.cancel-btn:hover {
+    background: var(--soft);
+    color: var(--brown);
+}
+
+/* Notes */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin-top: 5px;
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.note-card {
+    position: relative;
+    min-height: 235px;
+    padding: 25px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(88, 16, 0, 0.05);
+    animation: noteAppear 0.4s ease both;
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(88, 16, 0, 0.10);
+}
+
+.note-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 24px;
+    width: 3px;
+    height: 38px;
+    border-radius: 0 5px 5px 0;
+    background: var(--brown-light);
+}
+
+.note-title {
+    padding-right: 55px;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--brown);
+    word-break: break-word;
+}
+
+.note-content {
+    margin-top: 13px;
+    color: #765f56;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex: 1;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #eee3d9;
+}
+
+.edited-time {
+    color: #a08d84;
+    font-size: 10px;
+}
+
+.note-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.action-btn {
+    width: 31px;
+    height: 31px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--brown-light);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.action-btn:hover {
+    background: var(--soft);
+}
+
+.delete-btn:hover {
+    color: var(--danger);
+}
+
+/* Empty State */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 20px;
+    background: rgba(255, 253, 249, 0.45);
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+.empty-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--brown);
+    font-size: 25px;
+}
+
+.empty-state h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.empty-state p {
+    max-width: 400px;
+    margin: 8px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 55px;
+    color: #aa958b;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Animations */
+
+@keyframes noteAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .app-container {
+        width: 90%;
+        padding-top: 35px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 48px;
+    }
+
+    .subtitle {
+        max-width: 250px;
+        line-height: 1.5;
+    }
+
+    .note-counter {
+        min-width: 65px;
+        width: 65px;
+        height: 65px;
+    }
+
+    .note-counter span {
+        font-size: 21px;
+    }
+
+    .note-editor {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .note-card {
+        min-height: 215px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        margin-top: 40px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .header {
+        gap: 10px;
+    }
+
+    .header h1 {
+        font-size: 40px;
+    }
+
+    .note-counter {
+        min-width: 58px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .note-counter small {
+        font-size: 8px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
